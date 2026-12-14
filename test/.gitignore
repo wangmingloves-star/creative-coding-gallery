@@ -1,0 +1,4 @@
+# Keep the output directory required by preview.py.
+*.jpg
+*.png
+*.mp3

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c1c37">
+<title>像素海岸 · 鹈鹕骑行记</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1c1c37;display:grid;place-items:center;min-height:100vh;min-height:100dvh;overflow:hidden}
+main{aspect-ratio:16/9;width:min(100vw,177.777778vh);width:min(100vw,177.777778dvh);position:relative;isolation:isolate;touch-action:manipulation}
+#ride{display:block;width:100%;height:100%;position:absolute;inset:0;user-select:none;cursor:pointer}
+nav{position:absolute;bottom:14px;right:16px;display:flex;gap:9px;transition:opacity .18s}
+button{background:#302343;color:#ffebae;border:2px solid #ffebae;width:38px;height:36px;box-shadow:3px 3px #302343;display:grid;place-items:center;cursor:pointer}
+button:hover,button:focus-visible{color:#fff;background:#b62248}
+button svg{width:22px;height:22px;fill:currentColor}
+.paused .stop,main:not(.paused) .play{display:none}
+.idle:not(.paused) nav:not(:hover):not(:focus-within){opacity:0}
+.idle #ride{cursor:none}
+@media(orientation:portrait){nav{bottom:-58px}}
+</style>
+</head>
+<body>
+<main class="idle">
+<!--scene-->
+<nav aria-label="动画控制">
+<button id="toggle" aria-label="暂停" title="暂停或播放（空格）"><svg viewBox="0 0 12 12"><path class="stop" d="M2 1H5V11H2ZM7 1H10V11H7Z"/><path class="play" d="M3 1H5V2H7V4H9V5H11V7H9V8H7V10H5V11H3Z"/></svg></button>
+<button id="full" aria-label="全屏" title="切换全屏（F）"><svg viewBox="0 0 12 12"><path d="M1 5V1H5V3H3V5ZM7 1H11V5H9V3H7ZM11 7V11H7V9H9V7ZM5 11H1V7H3V9H5Z"/></svg></button>
+</nav>
+</main>
+<script>
+const scene=document.getElementById('ride'),main=document.querySelector('main');
+const toggle=document.getElementById('toggle'),full=document.getElementById('full');
+let timer;
+function controls(){
+  main.classList.remove('idle');
+  clearTimeout(timer);
+  if(!scene.animationsPaused())timer=setTimeout(()=>main.classList.add('idle'),1600);
+}
+function syncPlayer(){
+  const paused=scene.animationsPaused();
+  main.classList.toggle('paused',paused);
+  toggle.setAttribute('aria-label',paused?'播放':'暂停');
+  controls();
+}
+function fullscreen(){
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(document.fullscreenEnabled) document.documentElement.requestFullscreen();
+}
+if(!document.fullscreenEnabled)full.style.display='none';
+full.onclick=fullscreen;
+main.addEventListener('pointermove',controls);
+document.addEventListener('fullscreenchange',()=>full.setAttribute('aria-label',document.fullscreenElement?'退出全屏':'全屏'));
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
+  if(e.code==='KeyF')fullscreen();
+});
+/*soundtrack*/
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Local caches and deployment logs
+__pycache__/
+*.py[cod]
+.wrangler/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.key
+*.pem
+*.pfx
+
+# Local media exports, renders and test captures
+*.mp4
+*.mp3
+*.wav
+*.jpg
+*.jpeg
+*.png
+!assets/coast.png
+!assets/rider.png
+.local-unpublished-*/
